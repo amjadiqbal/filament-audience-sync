@@ -1,0 +1,119 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<!-- Audience Sync art. Concept: a sheet of postage stamps. Each stamp is one subscriber from the README demo; their
+     mailing-list status is told the way a philatelist would: postmarked (subscribed), overprinted (pending,
+     archived), or torn off the sheet (unsubscribed). The selvage carries the real list stats.
+     Variants: #hero, #hero-dark (2560x1280), #social (1280x640), #dir (2560x1440). See CONCEPT.md. -->
+<style>
+  @font-face { font-family:"Gloock"; src:url(fonts/Gloock-Regular.ttf); }
+  @font-face { font-family:"JB"; src:url(fonts/JetBrainsMono.ttf); font-weight:100 800; }
+  :root { --g:#BFEBD9; --ink:#0B6E4F; }
+  body.dark { --g:#062A1E; --ink:#BFEBD9; }
+  * { margin:0; box-sizing:border-box; }
+  html,body { width:100%; height:100%; overflow:hidden; background:var(--g); }
+  #stage { position:absolute; left:0; top:0; width:2560px; transform-origin:0 0; color:var(--ink); font-family:"Gloock"; }
+  #sheet { position:absolute; transform-origin:0 0; }
+  .abs { position:absolute; }
+  .name { line-height:.95; letter-spacing:-.01em; }
+  .sub { line-height:1.25; }
+  .facts { line-height:1.4; }
+  .facts code { font-family:"JB"; font-weight:500; font-size:.7em; }
+  .maker { position:absolute; font-family:"JB"; font-weight:500; color:var(--ink); }
+</style></head>
+<body data-wait="1">
+<svg width="0" height="0" style="position:absolute"><filter id="rough" x="-10%" y="-10%" width="120%" height="120%">
+  <feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="9" result="n"/>
+  <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.6 1.55" result="m"/>
+  <feComposite in="SourceGraphic" in2="m" operator="in"/></filter></svg>
+<div id="stage">
+  <div class="abs name" id="name">Audience<br>Sync</div>
+  <div class="abs sub" id="sub">Your records, in step with your<br>Mailchimp or Brevo list.</div>
+  <div class="abs facts" id="facts">Free · MIT · Filament 4 and 5<br><code>composer require amjadiqbal/filament-audience-sync</code></div>
+  <svg id="sheet" xmlns="http://www.w3.org/2000/svg"></svg>
+  <div class="maker" id="maker">amjadiqbal / filament</div>
+</div>
+<script>
+  // Per variant, in stage units (2560 wide). sheet = [x, y, scale, rotation].
+  const V = {
+    hero:   { k:1,  h:1280, name:[150,250,224], sub:[156,720,50], facts:null, sheet:[1170,190,.95,-2], maker:[150,1196,24] },
+    social: { k:.5, h:1280, name:[130,230,250], sub:[138,760,58], facts:null, sheet:[1190,200,.95,-2], maker:[130,1200,30] },
+    dir:    { k:1,  h:1440, name:[150,200,224], sub:[156,670,50], facts:[156,900,44], sheet:[1170,270,.95,-2], maker:[150,1356,24] },
+  };
+  V['hero-dark'] = { ...V.hero, dark:true };
+  const v = V[location.hash.slice(1) || 'hero'];
+  const dark = !!v.dark;
+  if (dark) document.body.classList.add('dark');
+  const $ = id => document.getElementById(id);
+  $('stage').style.transform = `scale(${v.k})`; $('stage').style.height = v.h + 'px';
+  const put = (id, a, prop) => { const e = $(id); if (!a) { e.style.display = 'none'; return; } e.style.left = a[0]+'px'; e.style.top = a[1]+'px'; if (a[2] && prop) e.style[prop] = a[2] + 'px'; };
+  put('name', v.name, 'fontSize'); put('sub', v.sub, 'fontSize'); put('facts', v.facts, 'fontSize');
+  const mk = $('maker'); mk.style.left = v.maker[0]+'px'; mk.style.top = v.maker[1]+'px'; mk.style.fontSize = v.maker[2]+'px';
+
+  const G = '#0B6E4F', R = '#D81B60', PAPER = '#FBFDFB', ground = dark ? '#062A1E' : '#BFEBD9';
+  const SW = 300, SH = 360, M = 76, COLS = 4, ROWS = 2, W = COLS*SW + 2*M, H = ROWS*SH + 2*M;
+  // the README demo's Users table, in order
+  const people = [
+    ['Admin User','AU','sub'], ['Ada Lovelace','AL','sub'], ['Alan Turing','AT','sub'], ['Grace Hopper','GH','unsub'],
+    ['Katherine Johnson','KJ','sub'], ['Linus Pauling','LP','arch'], ['Margaret Hamilton','MH','pend'], ['Tim Berners-Lee','TB','sub'],
+  ];
+  let seed = 3; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  let s = `<defs><path id="arcT" d="M -62 0 A 62 62 0 0 1 62 0"/><path id="arcB" d="M -66 0 A 66 66 0 0 0 66 0"/></defs>`;
+  const T = (x, y, size, fill, txt, extra='') => `<text x="${x}" y="${y}" font-family="Gloock" font-size="${size}" fill="${fill}" text-anchor="middle" ${extra}>${txt}</text>`;
+  // paper
+  s += `<rect x="0" y="0" width="${W}" height="${H}" fill="${PAPER}"/>`;
+  // selvage text: the real list stats from the dashboard
+  s += T(W/2, 50, 30, G, 'AUDIENCE SYNC · PRODUCT NEWSLETTER · 4,805 MEMBERS', 'letter-spacing="3"');
+  s += T(W/2, H - 28, 30, G, '119 UNSUBSCRIBED · 42.4% OPEN · 6.1% CLICK', 'letter-spacing="3"');
+  people.forEach(([nm, ini, st], i) => {
+    const c = i % COLS, r = Math.floor(i / COLS), x = M + c*SW, y = M + r*SH, ink = i % 2 ? R : G, tint = i % 2 ? '#FCE6EF' : '#E2F5EC';
+    if (st === 'unsub') return;
+    const fx = x + 26, fy = y + 26, fw = SW - 52, fh = SH - 52;
+    s += `<rect x="${fx}" y="${fy}" width="${fw}" height="${fh}" fill="${tint}" stroke="${ink}" stroke-width="5"/>`;
+    s += `<rect x="${fx+12}" y="${fy+12}" width="${fw-24}" height="${fh-24}" fill="none" stroke="${ink}" stroke-width="2"/>`;
+    s += `<text x="${fx + 22}" y="${fy + 46}" font-family="Gloock" font-size="20" fill="${ink}" letter-spacing="3">MAILING LIST</text>`;
+    s += T(x + SW/2, fy + 178, 124, ink, ini);
+    s += T(x + SW/2, fy + fh - 34, nm.length > 14 ? 25 : 28, ink, nm);
+    if (st === 'pend') {
+      s += `<g transform="translate(${x + SW/2} ${y + SH/2 + 6}) rotate(-24)"><rect x="-128" y="-30" width="256" height="58" fill="${PAPER}" stroke="${R}" stroke-width="4"/>` + T(0, 17, 40, R, 'PENDING', 'letter-spacing="5"') + `</g>`;
+    }
+    if (st === 'arch') {
+      s += `<rect x="${fx+6}" y="${y + 150}" width="${fw-12}" height="12" fill="#3F5A50"/><rect x="${fx+6}" y="${y + 172}" width="${fw-12}" height="12" fill="#3F5A50"/>`;
+      s += T(x + SW/2, y + 236, 30, '#3F5A50', 'ARCHIVED', 'letter-spacing="4"');
+    }
+  });
+  // perforations: holes along every stamp edge, in the ground colour
+  const hole = (x, y) => `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="9" fill="${ground}"/>`;
+  for (let r = 0; r <= ROWS; r++) for (let x = M; x <= M + COLS*SW + .1; x += 25) s += hole(x, M + r*SH);
+  for (let c = 0; c <= COLS; c++) for (let y = M; y <= M + ROWS*SH + .1; y += 25) s += hole(M + c*SW, y);
+  // Grace Hopper unsubscribed: her stamp is torn off, leaving a ragged hole through the sheet
+  { const x = M + 3*SW, y = M; let pts = []; const jag = (a, b, n, f) => { for (let k = 0; k <= n; k++) { const t = k/n; pts.push(f(t, (rnd()*2-1) * 7)); } };
+    jag(0,1,16,(t,j) => [x + t*SW, y + j]); jag(0,1,16,(t,j) => [x + SW + M + 40, y + t*SH]);
+    jag(0,1,16,(t,j) => [x + SW + M + 40 - t*(SW + M + 40), y + SH + j]); jag(0,1,16,(t,j) => [x + j, y + SH - t*SH]);
+    // the tear runs out through the right selvage, so the stamp and the margin beside it are gone
+    pts = pts.map(([a, b]) => [a, b]);
+    s += `<polygon points="${pts.map(p => p.map(n => n.toFixed(1)).join(',')).join(' ')}" fill="${ground}"/>`;
+    // torn paper fibres along the edge
+    const lc = dark ? '#BFEBD9' : '#0B6E4F';
+    s += T(x + SW/2 + 20, y + SH/2 - 6, 34, lc, 'Grace Hopper') + T(x + SW/2 + 20, y + SH/2 + 36, 28, lc, 'unsubscribed', 'font-style="italic"');
+    s += `<path d="M ${x + SW/2 - 56} ${y + SH/2 + 58} q 76 16 152 -2" fill="none" stroke="${lc}" stroke-width="3" stroke-linecap="round"/>`;
+    s += `<polyline points="${pts.slice(0,17).map(p => p.map(n => n.toFixed(1)).join(',')).join(' ')}" fill="none" stroke="#DCE7E1" stroke-width="3"/>`;
+  }
+  // postmarks on the subscribed stamps: a ring date stamp with wavy cancel lines, never quite in the same place
+  people.forEach(([nm, ini, st], i) => {
+    if (st !== 'sub') return;
+    const c = i % COLS, r = Math.floor(i / COLS), cx = M + c*SW + SW - 40 + (rnd()*16-8), cy = M + r*SH + 70 + (rnd()*16-8), rot = rnd()*50 - 25;
+    let pm = `<g transform="translate(${cx.toFixed(1)} ${cy.toFixed(1)}) rotate(${rot.toFixed(1)})" filter="url(#rough)" opacity=".9">`;
+    pm += `<circle r="84" fill="none" stroke="#123B2E" stroke-width="5"/><circle r="48" fill="none" stroke="#123B2E" stroke-width="3"/>`;
+    pm += `<text font-family="Gloock" font-size="21" fill="#123B2E" letter-spacing="3"><textPath href="#arcT" startOffset="50%" text-anchor="middle">SUBSCRIBED</textPath></text>`;
+    pm += `<text font-family="Gloock" font-size="21" fill="#123B2E" letter-spacing="3" dy="17"><textPath href="#arcB" startOffset="50%" text-anchor="middle">OCT 2026</textPath></text>`;
+    pm += `<text font-family="Gloock" font-size="26" fill="#123B2E" text-anchor="middle" y="9">✓</text>`;
+    for (let k = -1; k <= 1; k++) { let d = `M 94 ${k*18}`; for (let w = 0; w < 2; w++) d += ` q 14 -12 28 0 t 28 0`; pm += `<path d="${d}" fill="none" stroke="#123B2E" stroke-width="4"/>`; }
+    s += pm + `</g>`;
+  });
+  const sh = $('sheet');
+  sh.setAttribute('width', W + 40); sh.setAttribute('height', H + 40); sh.setAttribute('viewBox', `0 0 ${W + 40} ${H + 40}`); sh.style.overflow = 'visible';
+  sh.innerHTML = `<rect x="22" y="30" width="${W}" height="${H}" fill="${dark ? '#021A12' : '#8FCDB4'}"/>` + `<g>${s}</g>`;
+  sh.style.left = v.sheet[0]+'px'; sh.style.top = v.sheet[1]+'px'; sh.style.transform = `scale(${v.sheet[2]}) rotate(${v.sheet[3]}deg)`;
+  document.fonts.ready.then(() => document.body.dataset.ready = '1');
+</script>
+</body></html>

@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/amjadiqbal/filament-audience-sync/main/art/banner-dark.png">
-    <img alt="Audience Sync: your records, in step with your mailing list" src="https://raw.githubusercontent.com/amjadiqbal/filament-audience-sync/main/art/banner-light.png" width="100%">
+    <img alt="Audience Sync for Filament: a sheet of postage stamps, one per demo subscriber, postmarked when subscribed, overprinted pending or archived, and one torn off for the unsubscribed" src="https://raw.githubusercontent.com/amjadiqbal/filament-audience-sync/main/art/banner-light.png" width="100%">
   </picture>
 </p>
 

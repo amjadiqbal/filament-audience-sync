@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <!-- Audience Sync icon: one postage stamp, one subscriber, postmarked. -->
+  <rect width="512" height="512" rx="112" fill="#BFEBD9"/>
+  <rect x="126" y="86" width="260" height="320" fill="#FBFDFB"/>
+    <circle cx="126.0" cy="86.0" r="11" fill="#BFEBD9"/>
+    <circle cx="126.0" cy="406.0" r="11" fill="#BFEBD9"/>
+    <circle cx="158.5" cy="86.0" r="11" fill="#BFEBD9"/>
+    <circle cx="158.5" cy="406.0" r="11" fill="#BFEBD9"/>
+    <circle cx="191.0" cy="86.0" r="11" fill="#BFEBD9"/>
+    <circle cx="191.0" cy="406.0" r="11" fill="#BFEBD9"/>
+    <circle cx="223.5" cy="86.0" r="11" fill="#BFEBD9"/>
+    <circle cx="223.5" cy="406.0" r="11" fill="#BFEBD9"/>
+    <circle cx="256.0" cy="86.0" r="11" fill="#BFEBD9"/>
+    <circle cx="256.0" cy="406.0" r="11" fill="#BFEBD9"/>
+    <circle cx="288.5" cy="86.0" r="11" fill="#BFEBD9"/>
+    <circle cx="288.5" cy="406.0" r="11" fill="#BFEBD9"/>
+    <circle cx="321.0" cy="86.0" r="11" fill="#BFEBD9"/>
+    <circle cx="321.0" cy="406.0" r="11" fill="#BFEBD9"/>
+    <circle cx="353.5" cy="86.0" r="11" fill="#BFEBD9"/>
+    <circle cx="353.5" cy="406.0" r="11" fill="#BFEBD9"/>
+    <circle cx="386.0" cy="86.0" r="11" fill="#BFEBD9"/>
+    <circle cx="386.0" cy="406.0" r="11" fill="#BFEBD9"/>
+    <circle cx="126.0" cy="86.0" r="11" fill="#BFEBD9"/>
+    <circle cx="386.0" cy="86.0" r="11" fill="#BFEBD9"/>
+    <circle cx="126.0" cy="118.0" r="11" fill="#BFEBD9"/>
+    <circle cx="386.0" cy="118.0" r="11" fill="#BFEBD9"/>
+    <circle cx="126.0" cy="150.0" r="11" fill="#BFEBD9"/>
+    <circle cx="386.0" cy="150.0" r="11" fill="#BFEBD9"/>
+    <circle cx="126.0" cy="182.0" r="11" fill="#BFEBD9"/>
+    <circle cx="386.0" cy="182.0" r="11" fill="#BFEBD9"/>
+    <circle cx="126.0" cy="214.0" r="11" fill="#BFEBD9"/>
+    <circle cx="386.0" cy="214.0" r="11" fill="#BFEBD9"/>
+    <circle cx="126.0" cy="246.0" r="11" fill="#BFEBD9"/>
+    <circle cx="386.0" cy="246.0" r="11" fill="#BFEBD9"/>
+    <circle cx="126.0" cy="278.0" r="11" fill="#BFEBD9"/>
+    <circle cx="386.0" cy="278.0" r="11" fill="#BFEBD9"/>
+    <circle cx="126.0" cy="310.0" r="11" fill="#BFEBD9"/>
+    <circle cx="386.0" cy="310.0" r="11" fill="#BFEBD9"/>
+    <circle cx="126.0" cy="342.0" r="11" fill="#BFEBD9"/>
+    <circle cx="386.0" cy="342.0" r="11" fill="#BFEBD9"/>
+    <circle cx="126.0" cy="374.0" r="11" fill="#BFEBD9"/>
+    <circle cx="386.0" cy="374.0" r="11" fill="#BFEBD9"/>
+    <circle cx="126.0" cy="406.0" r="11" fill="#BFEBD9"/>
+    <circle cx="386.0" cy="406.0" r="11" fill="#BFEBD9"/>
+  <rect x="160" y="120" width="192" height="252" fill="#E2F5EC" stroke="#0B6E4F" stroke-width="12"/>
+  <path d="M206 250 L242 288 L310 206" fill="none" stroke="#0B6E4F" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="356" cy="138" r="62" fill="none" stroke="#D81B60" stroke-width="12"/>
+  <circle cx="356" cy="138" r="34" fill="none" stroke="#D81B60" stroke-width="7"/>
+</svg>
